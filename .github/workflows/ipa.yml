@@ -16,7 +16,7 @@ jobs:
         run: |
           set -o pipefail
           cd xcodeapptesst
-          xcodebuild -project xcodeapptesst.xcodeproj -target xcodeapptesst \
+          xcodebuild -project xcodeapptesst.xcodeproj -scheme xcodeapptesst \
             -configuration Release -derivedDataPath build \
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
