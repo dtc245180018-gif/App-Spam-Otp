@@ -1,12 +1,17 @@
 name: build-ipa
-on: [workflow_dispatch, push]
+
+on:
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+
       - name: Build
         run: |
           set -o pipefail
@@ -16,12 +21,15 @@ jobs:
             -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             ENABLE_USER_SCRIPT_SANDBOXING=NO
+
       - name: Package
         run: |
           mkdir -p out/Payload
           cp -R xcodeapptesst/build/Build/Products/Release-iphoneos/xcodeapptesst.app out/Payload/
           cd out && ditto -c -k --sequesterRsrc --keepParent Payload SpamOTP.ipa
-      - uses: softprops/action-gh-release@v2
+
+      - name: Release
+        uses: softprops/action-gh-release@v3
         with:
-          tag: build-${{ github.run_number }}
+          tag_name: build-${{ github.run_number }}
           files: out/SpamOTP.ipa
